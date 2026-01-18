@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blommy Interactive | Connexion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- Background animé -->
+    <div class="bg-animation">
+        <div class="particles" id="particles-js"></div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+    </div>
+
+    <!-- Container principal -->
+    <div class="auth-container">
+        <!-- Header avec logo animé -->
+        <div class="auth-header">
+            <div class="logo-wrapper">
+                <div class="logo-circle animate__animated animate__pulse animate__infinite">
+                    <i class="fas fa-gamepad"></i>
+                    <div class="logo-glow"></div>
+                </div>
+                <h1 class="logo-text">
+                    <span class="logo-gradient">Blommy</span>
+                    <span class="logo-sub">Interactive</span>
+                </h1>
+                <p class="tagline animate__animated animate__fadeInUp">
+                    Où chaque question crée une mémoire ✨
+                </p>
+            </div>
+        </div>
+
+        <!-- Contenu principal -->
+        <div class="auth-content">
+            <!-- Carte de connexion -->
+            <div class="auth-card active" id="login-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-sign-in-alt"></i> Bienvenue de retour !</h2>
+                    <p class="card-subtitle">Rejoins l'aventure avec tes amis</p>
+                </div>
+
+                <!-- Compteur de joueurs en ligne -->
+                <div class="online-counter animate__animated animate__pulse">
+                    <i class="fas fa-users"></i>
+                    <span id="online-count">1,247</span> joueurs en ligne
+                </div>
+
+                <!-- Connexion sociale -->
+                <div class="social-login">
+                    <button class="social-btn google animate__animated animate__fadeInLeft" id="google-login">
+                        <div class="social-icon">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <span>Continuer avec Google</span>
+                        <div class="social-badge">Rapide</div>
+                    </button>
+                    
+                    <button class="social-btn apple animate__animated animate__fadeInRight" id="apple-login">
+                        <div class="social-icon">
+                            <i class="fab fa-apple"></i>
+                        </div>
+                        <span>Continuer avec Apple</span>
+                    </button>
+                </div>
+
+                <div class="separator">
+                    <span>ou connecte-toi avec email</span>
+                </div>
+
+                <!-- Formulaire -->
+                <form class="auth-form" id="login-form">
+                    <div class="form-group floating-label">
+                        <input type="email" id="login-email" required>
+                        <label for="login-email">
+                            <i class="fas fa-envelope"></i> Adresse email
+                        </label>
+                        <div class="input-line"></div>
+                        <div class="input-hint">
+                            <i class="fas fa-info-circle"></i> Nous ne partagerons jamais ton email
+                        </div>
+                    </div>
+
+                    <div class="form-group floating-label">
+                        <input type="password" id="login-password" required>
+                        <label for="login-password">
+                            <i class="fas fa-lock"></i> Mot de passe
+                        </label>
+                        <div class="input-line"></div>
+                        <button type="button" class="toggle-password" id="toggle-login-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox stylish">
+                            <input type="checkbox" id="remember-me">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Rester connecté</span>
+                        </label>
+                        <a href="#" class="forgot-link" data-card="forgot">
+                            <i class="fas fa-key"></i> Mot de passe oublié ?
+                        </a>
+                    </div>
+
+                    <button type="submit" class="submit-btn primary animate__animated animate__pulse animate__slow animate__infinite" id="login-submit">
+                        <span class="btn-text">Décoller !</span>
+                        <span class="btn-icon">
+                            <i class="fas fa-rocket"></i>
+                        </span>
+                        <div class="btn-shine"></div>
+                    </button>
+                </form>
+
+                <!-- Mode invité -->
+                <div class="guest-section">
+                    <div class="guest-card">
+                        <div class="guest-icon">
+                            <i class="fas fa-user-clock"></i>
+                        </div>
+                        <div class="guest-content">
+                            <h4>Mode Invité Express</h4>
+                            <p>Joue instantanément sans compte</p>
+                            <button class="guest-btn" id="guest-login">
+                                <i class="fas fa-bolt"></i> Jouer maintenant
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="auth-footer">
+                    <p>Nouveau sur Blommy ? 
+                        <a href="#" class="switch-link" data-card="signup">
+                            <strong>Crée ton compte</strong>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Carte d'inscription -->
+            <div class="auth-card" id="signup-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-user-plus"></i> Rejoins la communauté</h2>
+                    <p class="card-subtitle">Crée ton profil personnalisé</p>
+                </div>
+
+                <!-- Avatar sélecteur -->
+                <div class="avatar-selector">
+                    <div class="avatar-preview" id="avatar-preview">
+                        <div class="avatar-initials">B</div>
+                        <div class="avatar-upload">
+                            <i class="fas fa-camera"></i>
+                            <input type="file" id="avatar-upload" accept="image/*">
+                        </div>
+                    </div>
+                    <div class="avatar-colors">
+                        <div class="color-option" data-color="#667eea" style="background: #667eea;"></div>
+                        <div class="color-option" data-color="#06D6A0" style="background: #06D6A0;"></div>
+                        <div class="color-option" data-color="#FF6B6B" style="background: #FF6B6B;"></div>
+                        <div class="color-option" data-color="#FFD166" style="background: #FFD166;"></div>
+                        <div class="color-option" data-color="#6C5CE7" style="background: #6C5CE7;"></div>
+                    </div>
+                </div>
+
+                <!-- Formulaire d'inscription -->
+                <form class="auth-form" id="signup-form">
+                    <div class="form-group floating-label">
+                        <input type="text" id="signup-username" required maxlength="20">
+                        <label for="signup-username">
+                            <i class="fas fa-user"></i> Choisis ton pseudo
+                        </label>
+                        <div class="input-line"></div>
+                        <div class="input-counter">
+                            <span id="username-length">0</span>/20
+                        </div>
+                    </div>
+
+                    <div class="form-group floating-label">
+                        <input type="email" id="signup-email" required>
+                        <label for="signup-email">
+                            <i class="fas fa-envelope"></i> Ton email
+                        </label>
+                        <div class="input-line"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group floating-label">
+                            <input type="password" id="signup-password" required>
+                            <label for="signup-password">
+                                <i class="fas fa-lock"></i> Mot de passe
+                            </label>
+                            <div class="input-line"></div>
+                        </div>
+
+                        <div class="form-group floating-label">
+                            <input type="password" id="signup-confirm" required>
+                            <label for="signup-confirm">
+                                <i class="fas fa-lock"></i> Confirmation
+                            </label>
+                            <div class="input-line"></div>
+                        </div>
+                    </div>
+
+                    <!-- Indicateur de force -->
+                    <div class="password-strength">
+                        <div class="strength-label">Force du mot de passe :</div>
+                        <div class="strength-meter">
+                            <div class="strength-bar" data-level="1"></div>
+                            <div class="strength-bar" data-level="2"></div>
+                            <div class="strength-bar" data-level="3"></div>
+                            <div class="strength-bar" data-level="4"></div>
+                        </div>
+                        <div class="strength-text" id="strength-text">Faible</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox stylish terms">
+                            <input type="checkbox" id="accept-terms" required>
+                            <span class="checkmark"></span>
+                            <span class="label-text">
+                                J'accepte les 
+                                <a href="#" class="link">Conditions d'utilisation</a>
+                                et la 
+                                <a href="#" class="link">Politique de confidentialité</a>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox stylish">
+                            <input type="checkbox" id="newsletter">
+                            <span class="checkmark"></span>
+                            <span class="label-text">
+                                Recevoir des offres exclusives et des astuces de jeu
+                            </span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="submit-btn success" id="signup-submit">
+                        <span class="btn-text">Créer mon compte</span>
+                        <span class="btn-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </span>
+                        <div class="btn-shine"></div>
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Déjà un compte ? 
+                        <a href="#" class="switch-link" data-card="login">
+                            <i class="fas fa-arrow-left"></i>
+                            <strong>Connecte-toi</strong>
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Carte mot de passe oublié -->
+            <div class="auth-card" id="forgot-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-key"></i> Réinitialisation</h2>
+                    <p class="card-subtitle">On va t'envoyer un lien magique</p>
+                </div>
+
+                <div class="recovery-illustration">
+                    <i class="fas fa-envelope-open-text"></i>
+                </div>
+
+                <form class="auth-form" id="forgot-form">
+                    <div class="form-group floating-label">
+                        <input type="email" id="forgot-email" required>
+                        <label for="forgot-email">
+                            <i class="fas fa-envelope"></i> Ton adresse email
+                        </label>
+                        <div class="input-line"></div>
+                    </div>
+
+                    <div class="recovery-info">
+                        <i class="fas fa-info-circle"></i>
+                        Nous t'enverrons un lien pour créer un nouveau mot de passe
+                    </div>
+
+                    <button type="submit" class="submit-btn warning" id="forgot-submit">
+                        <span class="btn-text">Envoyer le lien</span>
+                        <span class="btn-icon">
+                            <i class="fas fa-paper-plane"></i>
+                        </span>
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <a href="#" class="switch-link" data-card="login">
+                        <i class="fas fa-arrow-left"></i>
+                        Retour à la connexion
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="features-grid">
+            <div class="feature-item animate__animated animate__fadeInUp">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Sécurisé & Privé</h3>
+                <p>Cryptage de bout en bout</p>
+            </div>
+            <div class="feature-item animate__animated animate__fadeInUp animate__delay-1s">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Ultra Rapide</h3>
+                <p>Chargement instantané</p>
+            </div>
+            <div class="feature-item animate__animated animate__fadeInUp animate__delay-2s">
+                <div class="feature-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h3>1000+ Questions</h3>
+                <p>Contenu toujours frais</p>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="testimonials">
+            <div class="testimonial-slider">
+                <div class="testimonial active">
+                    <div class="testimonial-content">
+                        "La meilleure app pour des soirées entre amis !"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background: #FF6B6B;">M</div>
+                        <div class="author-info">
+                            <div class="author-name">Marie</div>
+                            <div class="author-badge">
+                                <i class="fas fa-star"></i> Joueur VIP
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        "On a ri aux éclats toute la soirée !"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background: #667eea;">T</div>
+                        <div class="author-info">
+                            <div class="author-name">Thomas</div>
+                            <div class="author-badge">
+                                <i class="fas fa-gamepad"></i> 50+ parties
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="notification-container" id="notification-container"></div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <div class="loading-text">Préparation de l'aventure...</div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script src="auth-animations.js"></script>
+</body>
+</html>
